@@ -51,17 +51,17 @@ pipeline {
             steps {
                 echo '⚙️ Writing config.properties from Jenkins credentials...'
                 bat """
-                    echo JIRA_BASE_URL=%JIRA_BASE_URL%                        > src\\test\\resources\\config.properties
-                    echo JIRA_EMAIL=%JIRA_EMAIL%                              >> src\\test\\resources\\config.properties
-                    echo JIRA_TOKEN=%JIRA_TOKEN%                              >> src\\test\\resources\\config.properties
-                    echo JIRA_PROJECT_KEY=%JIRA_PROJECT_KEY%                  >> src\\test\\resources\\config.properties
-                    echo XRAY_BASE_URL=%XRAY_BASE_URL%                        >> src\\test\\resources\\config.properties
-                    echo XRAY_CLIENT_ID=%XRAY_CLIENT_ID%                      >> src\\test\\resources\\config.properties
-                    echo XRAY_CLIENT_SECRET=%XRAY_CLIENT_SECRET%              >> src\\test\\resources\\config.properties
-                    echo XRAY_EXECUTION_KEY=%XRAY_EXECUTION_KEY%              >> src\\test\\resources\\config.properties
-                    echo LT_USERNAME=%LT_USERNAME%                            >> src\\test\\resources\\config.properties
-                    echo LT_ACCESS_KEY=%LT_ACCESS_KEY%                        >> src\\test\\resources\\config.properties
-                    echo LT_GRID_URL=%LT_GRID_URL%                            >> src\\test\\resources\\config.properties
+                    echo JIRA_BASE_URL=%JIRA_BASE_URL%> src\\test\\resources\\config.properties
+                    echo JIRA_EMAIL=%JIRA_EMAIL%>> src\\test\\resources\\config.properties
+                    echo JIRA_TOKEN=%JIRA_TOKEN%>> src\\test\\resources\\config.properties
+                    echo JIRA_PROJECT_KEY=%JIRA_PROJECT_KEY%>> src\\test\\resources\\config.properties
+                    echo XRAY_BASE_URL=%XRAY_BASE_URL%>> src\\test\\resources\\config.properties
+                    echo XRAY_CLIENT_ID=%XRAY_CLIENT_ID%>> src\\test\\resources\\config.properties
+                    echo XRAY_CLIENT_SECRET=%XRAY_CLIENT_SECRET%>> src\\test\\resources\\config.properties
+                    echo XRAY_EXECUTION_KEY=%XRAY_EXECUTION_KEY%>> src\\test\\resources\\config.properties
+                    echo LT_USERNAME=%LT_USERNAME%>> src\\test\\resources\\config.properties
+                    echo LT_ACCESS_KEY=%LT_ACCESS_KEY%>> src\\test\\resources\\config.properties
+                    echo LT_GRID_URL=%LT_GRID_URL%>> src\\test\\resources\\config.properties
                 """
                 echo '✅ config.properties written successfully.'
             }
@@ -151,11 +151,8 @@ pipeline {
     post {
         always {
             echo '🗂️ Archiving test artifacts...'
-            archiveArtifacts artifacts: 'target/cucumber-reports/**/*',
-                             allowEmptyArchive: true,
-                             fingerprint: true
-            junit allowEmptyResults: true,
-                  testResults: 'target/surefire-reports/TEST-*.xml'
+            archiveArtifacts artifacts: 'target/cucumber-reports/**/*', fingerprint: true
+            junit 'target/surefire-reports/TEST-*.xml'
         }
         success {
             echo '🎉 BUILD SUCCESS — All stages completed. Check Cucumber Report tab for details.'
