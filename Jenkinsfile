@@ -10,8 +10,8 @@ pipeline {
     agent any
 
     tools {
-        maven 'Maven-3.9'
-        jdk   'JDK-21'
+        maven 'Maven-Manual'
+        jdk   'JDK21'
     }
 
     environment {
