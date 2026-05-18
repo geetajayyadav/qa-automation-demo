@@ -23,8 +23,8 @@ pipeline {
 
         // ── Xray (EU endpoint) ────────────────────────────────
         XRAY_BASE_URL       = 'https://eu.xray.cloud.getxray.app/api/v2'
-        XRAY_CLIENT_ID      = credentials('xray-client-id')
-        XRAY_CLIENT_SECRET  = credentials('xray-client-secret')
+        XRAY_CLIENT_ID      = credentials('XRAY_CLIENT_ID')
+        XRAY_CLIENT_SECRET  = credentials('XRAY_CLIENT_SECRET')
         XRAY_EXECUTION_KEY  = 'JSR-43'
 
         // ── LambdaTest ────────────────────────────────────────
