@@ -1,0 +1,27 @@
+# ============================================================
+#  QA Automation Demo — Configuration TEMPLATE
+#  Copy this file to config.properties and fill in real values.
+#  NEVER commit config.properties to Git.
+# ============================================================
+
+# ── JIRA ─────────────────────────────────────────────────────
+JIRA_BASE_URL=https://YOUR_DOMAIN.atlassian.net
+JIRA_EMAIL=YOUR_EMAIL@example.com
+JIRA_TOKEN=YOUR_JIRA_API_TOKEN
+JIRA_PROJECT_KEY=YOUR_PROJECT_KEY
+
+# ── XRAY (EU endpoint) ────────────────────────────────────────
+XRAY_BASE_URL=https://eu.xray.cloud.getxray.app/api/v2
+XRAY_CLIENT_ID=YOUR_XRAY_CLIENT_ID
+XRAY_CLIENT_SECRET=YOUR_XRAY_CLIENT_SECRET
+XRAY_EXECUTION_KEY=YOUR_XRAY_EXECUTION_KEY
+
+# ── LAMBDATEST ────────────────────────────────────────────────
+LT_USERNAME=YOUR_LAMBDATEST_USERNAME
+LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY
+LT_GRID_URL=https://hub.lambdatest.com/wd/hub
+
+# ── JENKINS ───────────────────────────────────────────────────
+JENKINS_URL=http://localhost:8080
+JENKINS_USERNAME=YOUR_JENKINS_USERNAME
+JENKINS_TOKEN=YOUR_JENKINS_API_TOKEN

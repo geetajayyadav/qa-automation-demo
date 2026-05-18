@@ -1,0 +1,28 @@
+# ─────────────────────────────────────────────────
+#  .gitignore — JSR QA Automation Demo
+#  IMPORTANT: config.properties is NOT committed
+#  (it contains API tokens and credentials)
+# ─────────────────────────────────────────────────
+
+# Maven build output
+target/
+
+# IDE files
+.idea/
+*.iml
+*.iws
+.classpath
+.project
+.settings/
+.vscode/
+
+# Credentials — NEVER commit these
+src/test/resources/config.properties
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Surefire / test reports (generated at runtime)
+target/surefire-reports/
+target/cucumber-reports/
